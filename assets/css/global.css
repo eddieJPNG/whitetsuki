@@ -1,0 +1,327 @@
+/* ==========================================================================
+   global.css — xiavampire / TsukiWhite (Link-in-Bio estático)
+   Fontes auto-hospedadas + design tokens. Sem JS, sem dependências.
+   CSP: style-src 'self' — NENHUM estilo inline neste projeto.
+   ========================================================================== */
+
+/* ---------- Fontes auto-hospedadas (subsets latin) ---------- */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Paleta (SDD §4.1) */
+  --bg-base: #f3d1f4;
+  --bg-center: #f8e3f8;
+  --bg-edge: #f1b8f3;
+  --text-strong: #2e0f3a;
+  --text: #4a1d5b;
+  --accent: #c04ce0;
+
+  --primary-from: #e11dce;
+  --primary-to: #9b00e8;
+  --primary-shadow: 0 8px 20px rgba(180, 0, 220, 0.35);
+
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-hover: rgba(255, 255, 255, 0.94);
+  --surface-border: rgba(255, 255, 255, 0.9);
+  --badge-bg: rgba(0, 0, 0, 0.25);
+
+  /* Dimensões (SDD §4.2) */
+  --content-max: 420px;
+  --btn-h: 56px;
+  --btn-radius: 10px;
+  --gap: 12px;
+  --avatar-size: 112px;
+
+  /* Tipografia */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* ---------- Reset mínimo ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg-base);
+  background-image: radial-gradient(
+    120% 100% at 50% 40%,
+    var(--bg-center) 0%,
+    var(--bg-base) 55%,
+    var(--bg-edge) 100%
+  );
+  background-attachment: fixed;
+}
+img,
+svg {
+  display: block;
+}
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Layout central ---------- */
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: calc(var(--content-max) + 40px);
+  margin-inline: auto;
+  padding: 32px 20px;
+}
+
+/* Traço decorativo superior */
+.top-rule {
+  width: 44px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---------- Perfil ---------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.avatar {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(74, 29, 91, 0.18);
+}
+.username {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.875rem; /* 30px */
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--text-strong);
+}
+
+/* Barra de ícones sociais */
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text);
+  transition: background-color 0.15s ease, color 0.15s ease,
+    transform 0.15s ease;
+}
+.socials a:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-strong);
+}
+.socials a:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Divisor com losango central ---------- */
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(280px, 80%);
+  height: 9px;
+  margin-block: 2px;
+}
+.divider::before {
+  content: '';
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--accent) 12%,
+    var(--accent) 88%,
+    transparent
+  );
+  opacity: 0.75;
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---------- Lista de links ---------- */
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  width: 100%;
+  max-width: var(--content-max);
+}
+.link {
+  display: grid;
+  grid-template-columns: 24px 1fr 24px;
+  align-items: center;
+  gap: 8px;
+  height: var(--btn-h);
+  padding-inline: 16px;
+  border-radius: var(--btn-radius);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  color: var(--text-strong);
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(74, 29, 91, 0.08);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.link:hover {
+  background: var(--surface-hover);
+  box-shadow: 0 4px 12px rgba(74, 29, 91, 0.14);
+}
+.link:active {
+  transform: translateY(1px);
+}
+.link__icon {
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+.link__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 1rem; /* 16px */
+  line-height: 1.2;
+  text-align: center;
+}
+.link__arrow {
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  color: var(--text);
+  transition: transform 0.15s ease;
+}
+.link:hover .link__arrow {
+  transform: translateX(3px);
+}
+
+/* Variante primária (Fanvue + badge EXCLUSIVE) */
+.link--primary {
+  background: linear-gradient(135deg, var(--primary-from), var(--primary-to));
+  border: none;
+  color: #ffffff;
+  box-shadow: var(--primary-shadow);
+}
+.link--primary:hover {
+  background: linear-gradient(135deg, var(--primary-from), var(--primary-to));
+  box-shadow: 0 10px 24px rgba(180, 0, 220, 0.45);
+}
+.link--primary .link__icon,
+.link--primary .link__arrow {
+  color: #ffffff;
+}
+.link--primary .link__label {
+  font-weight: 700;
+  /* 19px bold = "texto grande" WCAG (≥18.66px bold), limiar 3:1;
+     contraste medido do branco sobre #E11DCE ≈ 3.99:1 (AA). */
+  font-size: 1.1875rem;
+}
+.badge {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--badge-bg);
+  padding: 3px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Foco visível (WCAG 2.4.7) ---------- */
+.socials a:focus-visible,
+.link:focus-visible {
+  outline: 3px solid var(--text-strong);
+  outline-offset: 3px;
+}
+.link--primary:focus-visible {
+  outline-color: var(--text-strong);
+}
+
+/* ---------- Responsividade (375 / 768 / 1440) ---------- */
+@media (min-width: 768px) {
+  .page {
+    padding: 48px 24px;
+    gap: 28px;
+  }
+  .username {
+    font-size: 2.125rem; /* 34px */
+  }
+  .socials {
+    gap: 12px;
+  }
+}
+@media (min-width: 1440px) {
+  .username {
+    font-size: 2.25rem; /* 36px */
+  }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
